@@ -27,6 +27,9 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Copy web assets into the Android project
+        run: npx cap copy android
+
       - name: Build debug APK
         working-directory: android
         env:
