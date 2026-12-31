@@ -1,0 +1,19 @@
+Platifold (پلاتی‌فولد)
+Copyright (c) 2026 Ilia Oko. All rights reserved.
+Official channel: https://t.me/iliaoko
+
+This software and its protected distribution are proprietary work of Ilia Oko.
+Unauthorized redistribution, rebranding, or impersonation of the official project
+is prohibited. Data credits: Natural Earth (public domain), Flagcdn (SVG flags),
+Wikimedia Commons "State flag of Iran (1964-1980)" (public domain).
+
+Security notes (practical, not absolute):
+- Client-side HTML/CSS/JS delivered to users can always be inspected and modified;
+  no client-only scheme can make it completely unmodifiable.
+- Release builds are encrypted per file, hash-locked in build-manifest.json and
+  signed with an Ed25519 key (owner_public.pem / build-signature.sig).
+- verify_build.mjs checks the signature and every file hash on the build machine.
+- The runtime performs branding/credit integrity checks (About panel, author
+  meta, owner seal) and validates build-manifest.json when served over HTTP(S).
+- The owner console is hidden behind a developer shortcut and requires the
+  owner master key; keys are never embedded in client files.

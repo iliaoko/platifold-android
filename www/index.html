@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<!-- Platifold | https://t.me/iliaoko -->
+<html lang="fa" dir="rtl" data-mode="dark" data-palette="graphite">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e2227">
+<meta name="author" content="Ilia Oko (@iliaoko)">
+<meta name="platifold-owner-seal" content="0B4ACE04C4F77BECF14E">
+<title>Platifold | پلاتی‌فولد</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app-root">
+<div id="canvasStage" class="canvas-stage">
+<canvas id="gameCanvas" class="game-canvas" aria-label="Platifold Map"></canvas>
+</div>
+<div id="menuBackdrop" class="menu-backdrop"></div>
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+<section id="screenMenu" class="screen screen-center active" role="dialog" aria-labelledby="menuTitle">
+<div class="panel menu-panel">
+<div class="brand-block">
+<div id="brandIcon" class="brand-icon" aria-hidden="true"></div>
+<div>
+<h1 id="menuTitle" class="brand-title" data-i18n="gameTitle">پلاتی‌فولد</h1>
+<p class="brand-sub" data-i18n="gameSubtitle">استراتژی پیکسلی تصرف قلمرو</p>
+</div>
+</div>
+<div class="user-profile-box mb-3">
+<label class="field-label m-0" for="inputUsername" data-i18n="labelUsername">نام کاربری</label>
+<input id="inputUsername" class="input w-100 mt-1" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="placeholderUsername" placeholder="نام کاربری خود را وارد کنید...">
+</div>
+<div class="menu-actions">
+<button id="btnMenuPlay" class="btn btn-primary btn-lg w-100" type="button">
+<span class="btn-ico" data-icon="play"></span>
+<span data-i18n="menuSingleplayer">سینگل‌پلیر</span>
+</button>
+<button id="btnMenuContinue" class="btn btn-lg w-100 hidden" type="button">
+<span class="btn-ico" data-icon="load"></span>
+<span data-i18n="btnContinue">ادامه بازی ذخیره‌شده</span>
+</button>
+<button id="btnMenuSettings" class="btn btn-lg w-100" type="button">
+<span class="btn-ico" data-icon="settings"></span>
+<span data-i18n="menuSettings">تنظیمات</span>
+</button>
+<button id="btnMenuAbout" class="btn btn-lg w-100" type="button">
+<span class="btn-ico" data-icon="about"></span>
+<span data-i18n="menuAbout">درباره ما</span>
+</button>
+</div>
+<div class="menu-footer">
+<span class="muted small">v1.5</span>
+<div class="menu-quick-lang">
+<button id="btnQuickLangFa" class="chip-btn" type="button" data-lang="fa"><span class="lang-flag" data-lang-flag="pi"></span><span>فارسی</span></button>
+<button id="btnQuickLangEn" class="chip-btn" type="button" data-lang="en"><span class="lang-flag" data-lang-flag="gb"></span><span>English</span></button>
+</div>
+</div>
+</div>
+</section>
+<section id="screenLobby" class="screen screen-center" role="dialog" aria-labelledby="lobbyTitle">
+<div class="panel lobby-panel container">
+<div class="panel-header">
+<div class="d-flex align-items-center gap-2">
+<button id="btnLobbyBack" class="btn btn-icon" type="button" data-i18n-title="btnBack" aria-label="Back">
+<span data-icon="back"></span>
+</button>
+<h2 id="lobbyTitle" class="panel-title" data-i18n="lobbyTitle">آماده‌سازی مسابقه</h2>
+</div>
+<button id="btnLobbyStart" class="btn btn-primary" type="button">
+<span class="btn-ico" data-icon="play"></span>
+<span data-i18n="btnPlay">شروع</span>
+</button>
+</div>
+<div class="lobby-body">
+<div class="row g-3">
+<div class="col-12 col-lg-6">
+<div class="subcard">
+<div class="field-label" data-i18n="labelMap">نقشه</div>
+<div id="mapGrid" class="map-grid">
+<button class="map-opt active" type="button" data-map="pangaea" data-i18n="mapPangaea">پانگه‌آ</button>
+<button class="map-opt" type="button" data-map="archipelago" data-i18n="mapArchipelago">مجمع‌الجزایر</button>
+<button class="map-opt" type="button" data-map="twin" data-i18n="mapTwin">دو قاره</button>
+<button class="map-opt" type="button" data-map="mediterranean" data-i18n="mapMediterranean">مدیترانه</button>
+<button class="map-opt" type="button" data-map="random" data-i18n="mapRandom">تصادفی</button>
+<button class="map-opt" type="button" data-map="world" data-i18n="mapWorld">نقشه جهان</button>
+</div>
+<div id="seedRow" class="field-row mt-2 hidden">
+<label class="field-label m-0" for="inputSeed" data-i18n="labelSeed">بذر نقشه</label>
+<div class="d-flex gap-2 align-items-center">
+<input id="inputSeed" class="input flex-1" type="text" maxlength="24" autocomplete="off">
+<button id="btnRandomSeed" class="btn btn-icon" type="button" data-i18n-title="btnRandomSeed">
+<span data-icon="dice"></span>
+</button>
+</div>
+</div>
+<div id="worldRow" class="world-status mt-2 hidden">
+<div id="worldStatusText" class="small muted"></div>
+<div class="d-flex gap-2 mt-2 align-items-center flex-wrap">
+<label class="btn btn-sm file-btn" for="inputGeoJson">
+<span class="btn-ico" data-icon="upload"></span>
+<span data-i18n="btnLoadGeoJson">بارگذاری فایل .geojson</span>
+</label>
+<input id="inputGeoJson" class="visually-hidden" type="file" accept=".geojson,.json">
+</div>
+</div>
+<div class="map-preview-wrap mt-2">
+<canvas id="lobbyMapPreview" width="240" height="135" class="map-preview-canvas"></canvas>
+</div>
+<div id="botCountRow" class="field-row mt-3">
+<div class="d-flex justify-content-between align-items-center">
+<label class="field-label m-0" for="rangeBots" data-i18n="labelBots">تعداد بات‌ها</label>
+<span id="botCountVal" class="badge-num">8</span>
+</div>
+<input id="rangeBots" class="range-input" type="range" min="4" max="16" step="1" value="8">
+</div>
+<div id="worldBotNote" class="small muted mt-2 hidden" data-i18n="worldBotNote">کشورهای واقعی جهان به صورت خودکار روی نقشه قرار می‌گیرند.</div>
+</div>
+</div>
+<div class="col-12 col-lg-6">
+<div class="subcard mb-3">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<span class="field-label m-0" data-i18n="labelNationality">کشور و پرچم</span>
+<div id="selectedFlagBadge" class="selected-flag-badge"></div>
+</div>
+<input id="flagSearch" class="input w-100 mb-2" type="search" data-i18n-placeholder="placeholderFlagSearch" placeholder="جستجوی نام کشور یا کد ISO...">
+<div id="flagList" class="flag-list" role="listbox"></div>
+</div>
+<div class="subcard mb-3">
+<div class="field-label" data-i18n="lobbyLabelDifficulty">سختی بازی</div>
+<div id="diffGroup" class="seg-group">
+<button class="seg-btn" type="button" data-diff="easy" data-i18n="diffEasy">آسان</button>
+<button class="seg-btn active" type="button" data-diff="medium" data-i18n="diffMedium">متوسط</button>
+<button class="seg-btn" type="button" data-diff="hard" data-i18n="diffHard">سخت</button>
+<button class="seg-btn" type="button" data-diff="very_hard" data-i18n="diffVeryHard">خیلی سخت</button>
+</div>
+<div class="field-label mt-2" data-i18n="lobbyLabelPeace">زمان صلح</div>
+<div id="peaceGroup" class="seg-group">
+<button class="seg-btn" type="button" data-peace="0" data-i18n="peaceOff">بدون صلح</button>
+<button class="seg-btn" type="button" data-peace="60" data-i18n="peace1m">۱ دقیقه</button>
+<button class="seg-btn active" type="button" data-peace="300" data-i18n="peace5m">۵ دقیقه</button>
+<button class="seg-btn" type="button" data-peace="custom" data-i18n="peaceCustom">دلخواه</button>
+</div>
+<div id="customPeaceRow" class="field-row mt-2 hidden">
+<label class="field-label m-0" for="inputPeaceMin" data-i18n="lobbyCustomMin">دقیقه‌ی دلخواه</label>
+<input id="inputPeaceMin" class="input" type="number" min="0" max="60" step="1" value="3">
+</div>
+</div>
+<div class="subcard">
+<div class="field-label" data-i18n="labelBorderColor">رنگ مرز و قلمرو</div>
+<div class="color-picker-row">
+<div id="colorSwatches" class="color-swatches"></div>
+<label class="custom-color-label" data-i18n-title="labelCustomColor">
+<input id="inputCustomColor" type="color" value="#5a8fb8">
+</label>
+</div>
+<div class="preview-strip mt-2">
+<canvas id="territoryPreview" width="96" height="44" class="territory-preview-canvas"></canvas>
+<div class="preview-meta">
+<div id="previewCountryName" class="fw-bold small"></div>
+<div class="tiny muted" data-i18n="previewHint">پیش‌نمایش پیکسلی قلمرو شما</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="screenSettings" class="screen screen-center" role="dialog" aria-labelledby="settingsTitle">
+<div class="panel modal-panel">
+<div class="panel-header">
+<h2 id="settingsTitle" class="panel-title" data-i18n="settingsTitle">تنظیمات</h2>
+<button id="btnSettingsClose" class="btn btn-icon" type="button" data-modal-close data-i18n-title="btnClose" aria-label="Close">
+<span data-icon="close"></span>
+</button>
+</div>
+<div class="settings-body">
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingLanguage">زبان</span>
+<div class="seg-group">
+<button id="btnSetLangFa" class="seg-btn" type="button" data-lang="fa"><span class="lang-flag" data-lang-flag="pi"></span><span>فارسی</span></button>
+<button id="btnSetLangEn" class="seg-btn" type="button" data-lang="en"><span class="lang-flag" data-lang-flag="gb"></span><span>English</span></button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingThemeMode">حالت ظاهر</span>
+<div class="seg-group">
+<button id="btnModeLight" class="seg-btn" type="button" data-mode="light" data-i18n="modeLight">روشن</button>
+<button id="btnModeDark" class="seg-btn" type="button" data-mode="dark" data-i18n="modeDark">تیره</button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingPalette">پالت رنگ</span>
+<div class="seg-group seg-wrap">
+<button class="seg-btn" type="button" data-palette="graphite" data-i18n="paletteGraphite">گرافیت</button>
+<button class="seg-btn" type="button" data-palette="pastel" data-i18n="palettePastel">پاستل</button>
+<button class="seg-btn" type="button" data-palette="arc" data-i18n="paletteArc">آرک</button>
+<button class="seg-btn" type="button" data-palette="macos" data-i18n="paletteMacos">مک</button>
+<button class="seg-btn" type="button" data-palette="macblue" data-i18n="paletteMacBlue">مک آبی</button>
+<button class="seg-btn" type="button" data-palette="macmint" data-i18n="paletteMacMint">مک نعنا</button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingUiStyle">سبک رابط</span>
+<div class="seg-group seg-wrap">
+<button class="seg-btn" type="button" data-ui-style="classic" data-i18n="uiStyleClassic">کلاسیک</button>
+<button class="seg-btn" type="button" data-ui-style="glass" data-i18n="uiStyleGlass">شیشه‌ای</button>
+<button class="seg-btn" type="button" data-ui-style="neu" data-i18n="uiStyleNeu">نئومورفیک</button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingNeuColor">رنگ نئومورفیک</span>
+<div class="d-flex align-items-center gap-2">
+<input id="inputNeuColor" class="color-input" type="color" value="#2b2f33" aria-label="Neumorphic color">
+<button id="btnNeuColorReset" class="btn btn-compact btn-xs" type="button" data-i18n="btnResetColor">پیش‌فرض</button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingAccentColor">رنگ تأکیدی سفارشی</span>
+<div class="d-flex align-items-center gap-2">
+<input id="inputAccentColor" class="color-input" type="color" value="#82aaa1" aria-label="Accent color">
+<button id="btnAccentReset" class="btn btn-compact btn-xs" type="button" data-i18n="btnResetColor">پیش‌فرض</button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingGraphics">کیفیت گرافیک</span>
+<div class="seg-group">
+<button class="seg-btn" type="button" data-gfx="low" data-i18n="gfxLow">کم</button>
+<button class="seg-btn" type="button" data-gfx="medium" data-i18n="gfxMedium">متوسط</button>
+<button class="seg-btn" type="button" data-gfx="high" data-i18n="gfxHigh">زیاد</button>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingSound">صدا</span>
+<button id="btnSoundToggle" class="seg-btn active" type="button">
+<span class="btn-ico" id="soundToggleIcon"></span>
+<span id="soundToggleLabel" data-i18n="soundOn">روشن</span>
+</button>
+</div>
+<div class="setting-row setting-col">
+<div class="d-flex justify-content-between align-items-center w-100">
+<label class="setting-label m-0" for="rangeVolume" data-i18n="settingVolume">میزان صدا</label>
+<span id="volumeVal" class="badge-num">70%</span>
+</div>
+<input id="rangeVolume" class="range-input w-100" type="range" min="0" max="100" step="1" value="70">
+</div>
+</div>
+</div>
+</section>
+<section id="screenAbout" class="screen screen-center" role="dialog" aria-labelledby="aboutTitle">
+<div class="panel modal-panel">
+<div class="panel-header">
+<h2 id="aboutTitle" class="panel-title" data-i18n="aboutTitle">درباره ما</h2>
+<button id="btnAboutClose" class="btn btn-icon" type="button" data-modal-close data-i18n-title="btnClose" aria-label="Close">
+<span data-icon="close"></span>
+</button>
+</div>
+<div class="about-body">
+<div class="d-flex align-items-center gap-3 mb-3">
+<div id="aboutBrandIcon" class="brand-icon" aria-hidden="true"></div>
+<div>
+<div class="fw-bold fs-lg" data-i18n="gameTitle">پلاتی‌فولد</div>
+<div class="small muted">Platifold · v1.5</div>
+</div>
+</div>
+<p class="about-text" data-i18n="aboutDesc"></p>
+<div class="about-meta-list">
+<div class="about-meta-row">
+<span class="muted small" data-i18n="aboutCreatorLabel">سازنده و توسعه‌دهنده</span>
+<span class="fw-bold" data-i18n="aboutCreatorName">Ilia Oko</span>
+</div>
+<div class="about-meta-row">
+<span class="muted small" data-i18n="aboutVersionLabel">نسخه</span>
+<span class="fw-bold">v1.5</span>
+</div>
+<div class="about-meta-row">
+<span class="muted small" data-i18n="aboutDataLabel">منابع داده</span>
+<span class="small" data-i18n="aboutAttribution">Natural Earth 110m (offline bundle) · Flagcdn (SVG)</span>
+</div>
+<div class="about-meta-row">
+<span class="muted small" data-i18n="aboutTelegramLabel">کانال تلگرام رسمی</span>
+<a id="aboutTelegramLink" class="tg-link" href="https://t.me/iliaoko" target="_blank" rel="noopener noreferrer" dir="ltr">@iliaoko</a>
+</div>
+<div class="about-meta-row">
+<span class="muted small" data-i18n="aboutSecurityLabel">امنیت و یکپارچگی</span>
+<span id="aboutSecurityBadge" class="small fw-bold" data-i18n="aboutSecurityVal">محافظت‌شده (Ed25519 + کلید مالک)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="screenSaves" class="screen screen-center" role="dialog" aria-labelledby="savesTitle">
+<div class="panel modal-panel">
+<div class="panel-header">
+<h2 id="savesTitle" class="panel-title" data-i18n="savesTitle">ذخیره‌های بازی</h2>
+<button id="btnSavesClose" class="btn btn-icon" type="button" data-modal-close data-i18n-title="btnClose" aria-label="Close">
+<span data-icon="close"></span>
+</button>
+</div>
+<div class="saves-body">
+<div id="saveNameRow" class="save-name-row hidden">
+<input id="inputSaveName" class="input flex-1" type="text" maxlength="28" autocomplete="off" data-i18n-placeholder="saveNamePlaceholder" placeholder="نام ذخیره...">
+<button id="btnSaveNow" class="btn btn-primary btn-sm" type="button" data-i18n="btnSaveNow">ذخیره</button>
+</div>
+<div id="savesEmpty" class="board-empty small muted" data-i18n="savesEmpty">هنوز ذخیره‌ای وجود ندارد.</div>
+<div id="savesList" class="saves-list"></div>
+</div>
+</div>
+</section>
+<div id="spawnOverlay" class="spawn-overlay hidden">
+<div class="spawn-banner panel-flat">
+<div id="spawnCountdown" class="spawn-timer">10</div>
+<div class="spawn-text">
+<div class="fw-bold" data-i18n="spawnTitle">انتخاب نقطه شروع</div>
+<div id="spawnPrompt" class="small muted" data-i18n="spawnHint">روی یکی از خانه‌های خشکی کلیک کنید تا قلمرو خود را بسازید.</div>
+</div>
+<button id="btnSpawnConfirm" class="btn btn-primary btn-sm hidden" type="button" data-i18n="btnReady">آماده</button>
+</div>
+</div>
+<div id="spectatorBanner" class="spectator-banner panel-flat hidden">
+<div class="d-flex align-items-center gap-2 flex-wrap">
+<span class="fw-bold" data-i18n="spectatorTitle">حالت تماشاگر</span>
+<span class="small muted" data-i18n="spectatorMsg">زمان انتخاب تمام شد — در حال تماشای نبرد بات‌ها</span>
+</div>
+<div class="d-flex gap-2">
+<button id="btnSpecLobby" class="btn btn-sm" type="button" data-i18n="btnBackLobby">بازگشت به لابی</button>
+<button id="btnSpecRestart" class="btn btn-primary btn-sm" type="button" data-i18n="btnNewMatch">مسابقه جدید</button>
+</div>
+</div>
+<div id="hudRoot" class="hud-root hidden">
+<header class="hud-top panel-flat">
+<div class="hud-stats" id="hudStats">
+<div class="stat-pill" data-tip-key="tipPop">
+<span class="stat-lbl" data-i18n="statPop">جمعیت</span>
+<span id="statPopVal" class="stat-val">0</span>
+</div>
+<div class="stat-pill" data-tip-key="tipSoldiers">
+<span class="stat-lbl" data-i18n="statSoldiers">سربازان</span>
+<span id="statSoldiersVal" class="stat-val">0</span>
+<span id="statSoldiersRate" class="stat-rate">+0/s</span>
+</div>
+<div class="stat-pill" data-tip-key="tipGold">
+<span class="stat-lbl" data-i18n="statGold">طلا</span>
+<span id="statGoldVal" class="stat-val">0</span>
+<span id="statGoldRate" class="stat-rate">+0/s</span>
+</div>
+<div class="stat-pill" data-tip-key="tipTerritory">
+<span class="stat-lbl" data-i18n="statTerritory">قلمرو</span>
+<span id="statTerritoryVal" class="stat-val">0%</span>
+</div>
+<div class="stat-pill peace-pill" id="peacePhasePill">
+<span id="peacePhaseVal" class="stat-val">صلح: 05:00</span>
+</div>
+</div>
+<div class="hud-controls">
+<button id="btnHudView" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnToggleGlobe">
+<span id="hudViewIcon"></span>
+</button>
+<button id="btnHudSpeed" class="btn btn-sm speed-btn" type="button" data-i18n-title="btnSpeed">1x</button>
+<button id="btnHudPause" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnPause">
+<span id="hudPauseIcon"></span>
+</button>
+<button id="btnHudMute" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnMute">
+<span id="hudMuteIcon"></span>
+</button>
+<button id="btnHudInspect" class="btn btn-icon btn-sm mobile-only" type="button" data-i18n-title="btnInspect">
+<span data-icon="about"></span>
+</button>
+<button id="btnHudNotif" class="btn btn-icon btn-sm notif-btn" type="button" data-i18n-title="notifTitle">
+<span data-icon="bell"></span>
+<span id="notifBadge" class="notif-badge hidden">0</span>
+</button>
+<button id="btnHudSettings" class="btn btn-icon btn-sm" type="button" data-i18n-title="menuSettings">
+<span data-icon="settings"></span>
+</button>
+<button id="btnHudSave" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnSaveGame">
+<span data-icon="save"></span>
+</button>
+<button id="btnHudExit" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnBackLobby">
+<span data-icon="back"></span>
+</button>
+</div>
+</header>
+<aside id="notifCenter" class="notif-center panel-flat hidden" role="log" aria-live="polite">
+<div class="notif-head">
+<span class="d-flex align-items-center gap-2">
+<span class="btn-ico" data-icon="bell"></span>
+<span class="fw-bold" data-i18n="notifTitle">اعلان‌ها</span>
+</span>
+<span class="d-flex align-items-center gap-1">
+<button id="btnNotifClear" class="btn btn-compact btn-xs" type="button" data-i18n="notifClear">پاک کردن</button>
+<button id="btnNotifClose" class="btn btn-icon btn-xs" type="button" data-i18n-title="btnClose" aria-label="Close">
+<span data-icon="close"></span>
+</button>
+</span>
+</div>
+<div id="notifList" class="notif-list"></div>
+<div id="notifEmpty" class="notif-empty small muted" data-i18n="notifEmpty">هنوز اعلانی ندارید.</div>
+</aside>
+<aside class="hud-leaderboard panel-flat" id="hudLeaderboard">
+<button id="btnToggleBoard" class="board-head" type="button" aria-expanded="true" aria-controls="boardBody">
+<span class="d-flex align-items-center gap-2 board-head-main">
+<span class="btn-ico" data-icon="flag_crown"></span>
+<span class="board-title-txt" data-i18n="panelAlliancesTitle">اتحادات و وضعیت کشورها</span>
+</span>
+<span class="board-head-badges">
+<span id="badgeAllyCount" class="hdr-badge ally-badge hidden">0</span>
+<span id="badgeOfferCount" class="hdr-badge offer-badge hidden">0</span>
+<span id="boardChevron" class="small muted">▾</span>
+</span>
+</button>
+<div id="boardBody" class="board-body">
+<div class="board-tabs" role="tablist">
+<button class="board-tab active" type="button" role="tab" data-board-tab="nations" data-i18n="tabNations">کشورها</button>
+<button class="board-tab" type="button" role="tab" data-board-tab="alliances">
+<span data-i18n="tabAlliances">اتحادات</span>
+<span id="tabAllyNum" class="tab-count hidden">0</span>
+</button>
+<button class="board-tab" type="button" role="tab" data-board-tab="offers">
+<span data-i18n="tabOffers">پیشنهادها</span>
+<span id="tabOfferNum" class="tab-count warn hidden">0</span>
+</button>
+</div>
+<div id="paneNations" class="board-pane">
+<div id="leaderboardList" class="board-list"></div>
+</div>
+<div id="paneAlliances" class="board-pane hidden">
+<div id="tradeShipsStrip" class="trade-ships-strip tiny muted"></div>
+<div id="alliancesEmpty" class="board-empty small muted" data-i18n="noActivePacts">هنوز اتحاد یا پیمان فعالی ندارید.</div>
+<div id="alliancesList" class="board-list"></div>
+</div>
+<div id="paneOffers" class="board-pane hidden">
+<div id="offersEmpty" class="board-empty small muted" data-i18n="noPendingOffers">پیشنهاد در انتظاری وجود ندارد.</div>
+<div id="offersPanelList" class="board-list"></div>
+</div>
+</div>
+</aside>
+<div class="zoom-controls">
+<button id="btnZoomIn" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnZoomIn">
+<span data-icon="zoom_in"></span>
+</button>
+<button id="btnZoomOut" class="btn btn-icon btn-sm" type="button" data-i18n-title="btnZoomOut">
+<span data-icon="zoom_out"></span>
+</button>
+</div>
+<footer class="hud-bottom" id="hudBottom">
+<div id="armyStrip" class="army-strip panel-flat">
+<div class="send-group">
+<span class="tiny muted" data-i18n="labelSendRatio">ارسال</span>
+<button class="ratio-btn" type="button" data-ratio="0.25">25%</button>
+<button class="ratio-btn active" type="button" data-ratio="0.5">50%</button>
+<button class="ratio-btn" type="button" data-ratio="0.75">75%</button>
+<button class="ratio-btn" type="button" data-ratio="1">100%</button>
+<div class="cd-wrap" data-tip-key="tipCooldown">
+<div id="attackCdBar" class="cd-bar"></div>
+</div>
+</div>
+<div class="attack-mode-group">
+<span class="tiny muted" data-i18n="attackModeLabel">شیوه‌ی حمله</span>
+<button class="ratio-btn atk-mode-btn active" type="button" data-atk-mode="assault" data-i18n="attackAssault">یورش عمومی</button>
+<button class="ratio-btn atk-mode-btn" type="button" data-atk-mode="spearhead" data-i18n="attackSpearhead">خط نیزه</button>
+<button class="ratio-btn atk-mode-btn" type="button" data-atk-mode="flank" data-i18n="attackFlank">جناح</button>
+<button id="btnDrawLine" class="ratio-btn" type="button" data-i18n="btnDrawLine">خط حمله</button>
+<button id="btnRailMode" class="ratio-btn" type="button" data-i18n="btnRailMode">ریل‌سازی</button>
+<button id="btnCancelAttack" class="ratio-btn cancel-btn" type="button" disabled>
+<span class="cancel-ico" data-icon="cancel" data-icon-size="14"></span>
+<span data-i18n="btnCancelAttack">لغو حمله</span>
+<span id="cancelAttackCount" class="badge-num tiny-badge">0</span>
+</button>
+</div>
+<div class="conv-group" data-tip-key="tipConversion">
+<span class="tiny muted" data-i18n="labelConvPct">تبدیل</span>
+<input id="rangeConvPct" class="range-input conv-range" type="range" min="1" max="100" step="1" value="35">
+<span id="convPctVal" class="badge-num tiny-badge">35%</span>
+</div>
+</div>
+<div id="buildDock" class="build-dock panel-flat">
+<button id="btnDockToggle" class="dock-collapse-btn mobile-only" type="button" data-i18n-title="btnToggleDock">
+<span id="dockToggleLabel">▴</span>
+</button>
+<div class="dock-tabs">
+<button class="dock-tab active" type="button" data-dock-tab="build" data-i18n="tabBuild">ساخت‌وساز</button>
+<button class="dock-tab" type="button" data-dock-tab="weapons" data-i18n="tabWeapons">موشک</button>
+<button class="dock-tab" type="button" data-dock-tab="units" data-i18n="tabUnits">دریا و هوا</button>
+</div>
+<div id="dockItems" class="dock-items" role="toolbar"></div>
+</div>
+</footer>
+</div>
+<div id="ctxMenu" class="ctx-menu hidden" role="menu"></div>
+<div id="diploPopover" class="diplo-popover panel hidden" role="dialog">
+<div class="panel-header compact">
+<div class="d-flex align-items-center gap-2">
+<span id="diploFlag"></span>
+<div>
+<div id="diploName" class="fw-bold small"></div>
+<div id="diploStatus" class="tiny muted"></div>
+</div>
+</div>
+<button id="btnDiploClose" class="btn btn-icon btn-xs" type="button">
+<span data-icon="close"></span>
+</button>
+</div>
+<div id="diploBody" class="diplo-body"></div>
+</div>
+<section id="screenEnd" class="screen screen-center" role="dialog" aria-labelledby="endTitle">
+<div class="panel modal-panel text-center">
+<div id="endIcon" class="brand-icon mx-auto mb-2"></div>
+<h2 id="endTitle" class="panel-title mb-1"></h2>
+<p id="endSubtitle" class="muted small mb-3"></p>
+<div id="endStats" class="end-stats mb-3"></div>
+<div class="d-flex gap-2 justify-content-center flex-wrap">
+<button id="btnEndContinue" class="btn btn-primary hidden" type="button" data-i18n="btnEndContinue">ادامه و تسخیر کل نقشه</button>
+<button id="btnEndLobby" class="btn" type="button" data-i18n="btnBackLobby">بازگشت به لابی</button>
+<button id="btnEndRestart" class="btn" type="button" data-i18n="btnNewMatch">مسابقه جدید</button>
+</div>
+</div>
+</section>
+<section id="screenOwner" class="screen screen-center" role="dialog" aria-labelledby="ownerModalTitle">
+<div class="panel modal-panel">
+<div class="panel-header">
+<h2 id="ownerModalTitle" class="panel-title" data-i18n="ownerModalTitle">کنسول امنیتی مالک</h2>
+<button id="btnOwnerClose" class="btn btn-icon" type="button" data-modal-close data-i18n-title="btnClose" aria-label="Close">
+<span data-icon="close"></span>
+</button>
+</div>
+<div id="ownerLockView">
+<p class="small muted mb-2" data-i18n="ownerKeyPrompt"></p>
+<input id="inputOwnerKey" class="input w-100 mb-2" type="password" dir="ltr" autocomplete="off" data-i18n-placeholder="ownerKeyPlaceholder">
+<button id="btnOwnerUnlock" class="btn btn-primary w-100" type="button" data-i18n="ownerUnlockBtn">باز کردن قفل</button>
+</div>
+<div id="ownerUnlockedView" class="hidden">
+<div id="ownerDiagBox" class="about-meta-list mb-3" dir="ltr"></div>
+<button id="btnOwnerLock" class="btn btn-danger w-100" type="button" data-i18n="ownerLockBtn">قفل کردن</button>
+</div>
+</div>
+</section>
+<div id="hoverTooltip" class="hover-tooltip hidden" role="tooltip"></div>
+</div>
+<script src="data/world-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/flags.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/game.js"></script>
+<script src="js/security.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

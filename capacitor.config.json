@@ -1,0 +1,13 @@
+{
+  "appId": "com.iliaoko.platifold",
+  "appName": "Platifold",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#1e2227",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

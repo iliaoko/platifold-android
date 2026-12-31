@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Platifold</string>
+    <string name="title_activity_main">Platifold</string>
+    <string name="package_name">com.iliaoko.platifold</string>
+    <string name="custom_url_scheme">com.iliaoko.platifold</string>
+</resources>
