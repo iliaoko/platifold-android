@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1e2227">
 <meta name="author" content="Ilia Oko (@iliaoko)">
 <meta name="platifold-owner-seal" content="0B4ACE04C4F77BECF14E">
-<meta name="platifold-version" content="1.6">
+<meta name="platifold-version" content="1.7">
 <title>Platifold | پلاتی‌فولد</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
@@ -54,7 +54,7 @@
 </button>
 </div>
 <div class="menu-footer">
-<span class="muted small">v1.6</span>
+<span class="muted small">v1.7</span>
 <div class="menu-quick-lang">
 <button id="btnQuickLangFa" class="chip-btn" type="button" data-lang="fa"><span class="lang-flag" data-lang-flag="pi"></span><span>فارسی</span></button>
 <button id="btnQuickLangEn" class="chip-btn" type="button" data-lang="en"><span class="lang-flag" data-lang-flag="gb"></span><span>English</span></button>
@@ -236,6 +236,12 @@
 </div>
 </div>
 <div class="setting-row">
+<span class="setting-label" data-i18n="settingLabels">برچسب کشورها</span>
+<button id="btnLabelsToggle" class="seg-btn active" type="button">
+<span id="labelsToggleLabel" data-i18n="soundOn">روشن</span>
+</button>
+</div>
+<div class="setting-row">
 <span class="setting-label" data-i18n="settingSound">صدا</span>
 <button id="btnSoundToggle" class="seg-btn active" type="button">
 <span class="btn-ico" id="soundToggleIcon"></span>
@@ -271,7 +277,7 @@
 <div id="aboutBrandIcon" class="brand-icon" aria-hidden="true"></div>
 <div>
 <div class="fw-bold fs-lg" data-i18n="gameTitle">پلاتی‌فولد</div>
-<div class="small muted">Platifold · v1.6</div>
+<div class="small muted">Platifold · v1.7</div>
 </div>
 </div>
 <p class="about-text" data-i18n="aboutDesc"></p>
@@ -282,7 +288,7 @@
 </div>
 <div class="about-meta-row">
 <span class="muted small" data-i18n="aboutVersionLabel">نسخه</span>
-<span class="fw-bold">v1.6</span>
+<span class="fw-bold">v1.7</span>
 </div>
 <div class="about-meta-row">
 <span class="muted small" data-i18n="aboutDataLabel">منابع داده</span>
@@ -501,6 +507,11 @@
 <div id="dockItems" class="dock-items" role="toolbar"></div>
 </div>
 </footer>
+<nav id="mobileHudBar" class="mobile-hud-bar" aria-label="Mobile controls">
+<button id="btnMobileAttack" class="btn btn-sm" type="button" data-i18n="mobAttack">حمله</button>
+<button id="btnMobileBuild" class="btn btn-sm" type="button" data-i18n="mobBuild">ساخت‌وساز</button>
+<button id="btnMobileNations" class="btn btn-sm" type="button" data-i18n="mobNations">کشورها</button>
+</nav>
 </div>
 <div id="ctxMenu" class="ctx-menu hidden" role="menu"></div>
 <div id="diploPopover" class="diplo-popover panel hidden" role="dialog">

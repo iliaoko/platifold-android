@@ -7,7 +7,7 @@
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#1e2227",
-    "adjustMarginsForEdgeToEdge": "force"
+    "backgroundColor": "#0c1114",
+    "adjustMarginsForEdgeToEdge": "disable"
   }
 }
