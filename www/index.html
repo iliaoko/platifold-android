@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#1e2227">
 <meta name="author" content="Ilia Oko (@iliaoko)">
 <meta name="platifold-owner-seal" content="0B4ACE04C4F77BECF14E">
+<meta name="platifold-version" content="1.6">
 <title>Platifold | پلاتی‌فولد</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
@@ -53,7 +54,7 @@
 </button>
 </div>
 <div class="menu-footer">
-<span class="muted small">v1.5</span>
+<span class="muted small">v1.6</span>
 <div class="menu-quick-lang">
 <button id="btnQuickLangFa" class="chip-btn" type="button" data-lang="fa"><span class="lang-flag" data-lang-flag="pi"></span><span>فارسی</span></button>
 <button id="btnQuickLangEn" class="chip-btn" type="button" data-lang="en"><span class="lang-flag" data-lang-flag="gb"></span><span>English</span></button>
@@ -241,6 +242,12 @@
 <span id="soundToggleLabel" data-i18n="soundOn">روشن</span>
 </button>
 </div>
+<div class="setting-row">
+<span class="setting-label" data-i18n="settingUpdateCheck">بررسی خودکار به‌روزرسانی</span>
+<button id="btnUpdateCheckToggle" class="seg-btn active" type="button">
+<span id="updateCheckLabel" data-i18n="soundOn">روشن</span>
+</button>
+</div>
 <div class="setting-row setting-col">
 <div class="d-flex justify-content-between align-items-center w-100">
 <label class="setting-label m-0" for="rangeVolume" data-i18n="settingVolume">میزان صدا</label>
@@ -264,7 +271,7 @@
 <div id="aboutBrandIcon" class="brand-icon" aria-hidden="true"></div>
 <div>
 <div class="fw-bold fs-lg" data-i18n="gameTitle">پلاتی‌فولد</div>
-<div class="small muted">Platifold · v1.5</div>
+<div class="small muted">Platifold · v1.6</div>
 </div>
 </div>
 <p class="about-text" data-i18n="aboutDesc"></p>
@@ -275,7 +282,7 @@
 </div>
 <div class="about-meta-row">
 <span class="muted small" data-i18n="aboutVersionLabel">نسخه</span>
-<span class="fw-bold">v1.5</span>
+<span class="fw-bold">v1.6</span>
 </div>
 <div class="about-meta-row">
 <span class="muted small" data-i18n="aboutDataLabel">منابع داده</span>
@@ -289,6 +296,10 @@
 <span class="muted small" data-i18n="aboutSecurityLabel">امنیت و یکپارچگی</span>
 <span id="aboutSecurityBadge" class="small fw-bold" data-i18n="aboutSecurityVal">محافظت‌شده (Ed25519 + کلید مالک)</span>
 </div>
+</div>
+<div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-3">
+<button id="btnCheckUpdate" class="btn btn-sm" type="button" data-i18n="btnCheckUpdate">بررسی به‌روزرسانی</button>
+<span id="updateStatusText" class="small muted"></span>
 </div>
 </div>
 </div>
@@ -539,6 +550,14 @@
 </div>
 </div>
 </section>
+<div id="updateOverlay" class="update-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+<div class="panel modal-panel text-center">
+<div id="updateIcon" class="brand-icon mx-auto mb-2"></div>
+<h2 id="updateTitle" class="panel-title mb-1" data-i18n="updateTitle">به‌روزرسانی موجود است</h2>
+<p id="updateText" class="muted small mb-3"></p>
+<div id="updateButtons" class="d-flex gap-2 justify-content-center flex-wrap"></div>
+</div>
+</div>
 <div id="hoverTooltip" class="hover-tooltip hidden" role="tooltip"></div>
 </div>
 <script src="data/world-data.js"></script>
@@ -549,6 +568,7 @@
 <script src="js/maps.js"></script>
 <script src="js/game.js"></script>
 <script src="js/security.js"></script>
+<script src="js/updater.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
